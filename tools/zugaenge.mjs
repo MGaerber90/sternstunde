@@ -85,11 +85,19 @@ const html = readFileSync(P('index.html'), 'utf8');
 const cat = html.slice(html.indexOf('const CATALOG = ['), html.indexOf('];', html.indexOf('const CATALOG = [')));
 const items = [...cat.matchAll(/id: '([^']+)', slot: '[^']+', name: '[^']+', price: (\d+)(?:, ach: '([^']+)')?/g)].map(m => ({ id: m[1], price: +m[2], ach: m[3] || null }));
 if (items.length < 50) throw new Error('Katalog nicht gefunden oder unvollständig');
+const setSrc = html.slice(html.indexOf('const SETS = ['), html.indexOf('];', html.indexOf('const SETS = [')));
+const sets = [...setSrc.matchAll(/id: '([^']+)', name: '[^']+', price: (\d+), desc: '[^']*', items: \{([^}]+)\}/g)].map(m => ({ id: m[1], price: +m[2], items: [...m[3].matchAll(/: '([^']+)'/g)].map(x => x[1]) }));
+if (!sets.length) throw new Error('SETS nicht gefunden');
+sets.forEach(st => st.items.forEach(i => { if (!items.some(x => x.id === i)) throw new Error('Set ' + st.id + ': unbekanntes Item ' + i); }));
 writeFileSync(P('supabase/items.sql'), `-- Shop-Preise (automatisch erzeugt aus index.html, nicht von Hand ändern)
 -- Nach jeder Katalog-Änderung: node tools/zugaenge.mjs  und diese Datei erneut in Supabase ausführen.
 delete from item_prices where true;
 insert into item_prices (id, price, ach) values
 ${items.map(i => `  (${q(i.id)}, ${i.price}, ${i.ach ? q(i.ach) : 'null'})`).join(',\n')};
+
+delete from item_sets where true;
+insert into item_sets (id, price, items) values
+${sets.map(st => `  (${q(st.id)}, ${st.price}, array[${st.items.map(q).join(', ')}])`).join(',\n')};
 `);
 
 // ---------- QR-Code (qr.svg, zeigt auf die App-Adresse) ----------
@@ -175,5 +183,5 @@ writeFileSync(P('qr-plakat.local.html'), `<!DOCTYPE html>
 
 console.log(`Klassencode: ${classCode}`);
 console.log(`Lehrer-PIN:  ${teacherPin}`);
-console.log(`${students.length} Schüler, ${items.length} Shop-Items`);
+console.log(`${students.length} Schüler, ${items.length} Shop-Items, ${sets.length} Sets`);
 console.log('Geschrieben: namen.local.js, zugang.local.json, supabase/seed.local.sql, supabase/items.sql, zugangskarten.local.html, qr-plakat.local.html');

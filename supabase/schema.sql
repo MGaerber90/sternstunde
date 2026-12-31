@@ -68,6 +68,13 @@ create table if not exists item_prices (
   ach text
 );
 
+-- Themen-Sets mit Rabattpreis (aus index.html erzeugt, siehe items.sql)
+create table if not exists item_sets (
+  id text primary key,
+  price int not null,
+  items text[] not null
+);
+
 -- Direkter Zugriff auf alle Tabellen ist gesperrt (RLS ohne Policies).
 -- Alles läuft über die Funktionen unten, die jede Anfrage prüfen.
 alter table app_meta enable row level security;
@@ -77,6 +84,7 @@ alter table feedback enable row level security;
 alter table sessions enable row level security;
 alter table login_fails enable row level security;
 alter table item_prices enable row level security;
+alter table item_sets enable row level security;
 
 -- ---------------------------------------------------------------------
 -- Hilfsfunktionen (nicht von außen aufrufbar)
@@ -334,7 +342,7 @@ end $$;
 -- ---------------------------------------------------------------------
 create or replace function student_apply(p_token uuid, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
-declare s sessions; cur students; o jsonb; n jsonb; added text[]; cost int; cnt int; x jsonb; newv int; res jsonb := '{}'::jsonb; md jsonb;
+declare s sessions; cur students; o jsonb; n jsonb; added text[]; cost int; cnt int; x jsonb; newv int; res jsonb := '{}'::jsonb; md jsonb; single int; have int; setc int;
 begin
   s := _session(p_token, 'student');
 
@@ -355,6 +363,21 @@ begin
     if added is not null then
       select count(*), coalesce(sum(price), 0) into cnt, cost from item_prices where id = any(added) and ach is null and price > 0;
       if cnt <> array_length(added, 1) then raise exception 'invalid'; end if;
+    end if;
+    -- Set-Kauf: die neuen Teile sind genau die fehlenden (kostenpflichtigen) Teile eines Sets.
+    -- Preis = Setpreis minus Wert der schon gekauften Teile, höchstens Summe der Einzelpreise.
+    if added is not null then
+      single := cost;
+      select greatest(0, least(single, st.price - coalesce((
+          select sum(p.price) from item_prices p where p.id = any(st.items) and coalesce(o->'owned', '[]'::jsonb) ? p.id), 0)))
+        into setc
+      from item_sets st
+      where (select array_agg(e order by e) from unnest(st.items) e
+               join item_prices p on p.id = e
+               where p.price > 0 and p.ach is null and not (coalesce(o->'owned', '[]'::jsonb) ? e))
+            = (select array_agg(e order by e) from unnest(added) e)
+      order by 1 limit 1;
+      if setc is not null and coalesce((o->>'stars')::int, 0) - coalesce((n->>'stars')::int, 0) = setc then cost := setc; end if;
     end if;
     if coalesce((o->>'stars')::int, 0) - coalesce((n->>'stars')::int, 0) <> cost then raise exception 'invalid'; end if;
     if coalesce((n->>'stars')::int, 0) < 0 then raise exception 'invalid'; end if;

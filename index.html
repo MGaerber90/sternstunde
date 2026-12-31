@@ -577,7 +577,9 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(255,122,217,.38),t
 @keyframes flash{0%,100%{box-shadow:var(--hard)}50%{box-shadow:var(--hard),0 0 0 6px var(--red),0 0 40px rgba(255,77,94,.6)}}
 .set-card.flash{animation:flash .6s steps(2) 3}
 
-/* ---------- Winterupdate ---------- */
+/* ---------- Update Dezember 2026 ---------- */
+.item .pr s{opacity:.6;margin-right:.2rem;color:var(--ink-2)}
+.rar-set{background:linear-gradient(135deg,#ff4fd8,#8b6bff);color:#fff}
 .neu-tag{position:absolute;top:5px;right:5px;z-index:1;font-family:var(--pixel);font-size:6px;padding:3px 4px;text-transform:uppercase;background:var(--cyan);color:#062a38;border:2px solid var(--edge)}
 .st-mood{grid-column:span 12}
 .mood-row{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
@@ -608,11 +610,47 @@ body{background:radial-gradient(1200px 700px at 85% -10%,rgba(255,122,217,.38),t
 .mood-now small{color:var(--muted);font-size:.76rem;font-weight:600}
 .mood-mini{width:11px;height:10px;display:block}
 .mood-mini.m-gut{fill:var(--green)}.mood-mini.m-mittel{fill:var(--yellow)}.mood-mini.m-schlecht{fill:var(--red)}
-.winter h2{color:var(--cyan);margin-bottom:1rem}
-.winter-looks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 1rem}
-.winter-looks .av{border:3px solid var(--edge);box-shadow:0 0 0 2px var(--cyan)}
-.winter-list{margin:0 0 1.2rem;padding-left:1.1rem;display:grid;gap:.55rem;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
-.winter-list b{color:var(--star)}
+.news h2{color:var(--cyan);margin-bottom:1rem}
+.news-looks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 1rem}
+.news-looks .av{border:3px solid var(--edge);box-shadow:0 0 0 2px var(--cyan)}
+.news-list{margin:0 0 1.2rem;padding-left:1.1rem;display:grid;gap:.55rem;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.news-list b{color:var(--star)}
+
+/* ---------- Magie-Look (Update Dezember 2026) ---------- */
+:root{--bg:#231f6b;--panel:#2f2f86;--panel-2:#39399a;--panel-3:#4a46b3;--paper:#2f2f86;--line:#5850c4;--line-2:#7a6fe6;--muted:#c2bdf5;--ink-2:#e8e4ff;--aurora:linear-gradient(100deg,#3be8ff,#8b6bff 45%,#ff4fd8 80%,#ffd23f)}
+html{background:#231f6b}
+body{background:
+  radial-gradient(900px 420px at 15% -8%,rgba(59,232,255,.30),transparent 65%),
+  radial-gradient(1000px 520px at 90% -12%,rgba(255,79,216,.34),transparent 62%),
+  radial-gradient(1100px 700px at 50% 120%,rgba(139,107,255,.40),transparent 60%),
+  linear-gradient(180deg,#26246f 0%,#33267d 55%,#2a1f6a 100%);background-attachment:fixed}
+.card,.panel{border-color:var(--line);box-shadow:var(--hard),0 0 0 1px rgba(255,255,255,.04),0 0 28px rgba(139,107,255,.14)}
+.topbar{background:linear-gradient(90deg,rgba(32,30,100,.92),rgba(58,34,120,.92));border-bottom:3px solid transparent;border-image:var(--aurora) 1}
+.brand>div{background:linear-gradient(90deg,#9ff3ff,#e2b8ff 55%,#ffd6f3);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(2px 2px 0 rgba(176,47,160,.9))}
+.brand small{-webkit-text-fill-color:var(--muted);filter:none}
+.brand-mark{position:relative;background:radial-gradient(circle at 40% 35%,#5a4bd1,#2a2480);overflow:visible}
+.brand-mark::after{content:"";position:absolute;width:8px;height:8px;right:-5px;top:-5px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.5) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@keyframes shimmer{to{background-position:200% 0}}
+.st-card h2,.panel-head h2,.m-title{background:linear-gradient(90deg,#9ff3ff 0%,#fff 20%,#9ff3ff 40%,#d6b8ff 70%,#9ff3ff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shimmer 7s linear infinite}
+.st-card h2 .anon,.st-card h2 .ach-count{-webkit-text-fill-color:initial}
+.st-card h2::before{content:"";width:10px;height:10px;flex:none;background:var(--star);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.st-hero{background:linear-gradient(130deg,#6a36c9 0%,#3b3fc2 50%,#1f8fb8 100%);border-color:#b99bff}
+.st-hero::after{width:260px;height:260px;right:-70px;top:-80px;background:radial-gradient(circle,rgba(255,214,245,.45),transparent 65%)}
+.st-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#ffe9a8 1px,transparent 1.6px);background-size:46px 46px,71px 71px;background-position:8px 12px,30px 40px;opacity:.35}
+.shop-btn{position:relative}
+.shop-btn .new-dot{position:absolute;top:-11px;right:-12px;font-family:var(--pixel);font-size:7px;padding:4px 5px;background:var(--magenta);color:#fff;border:2px solid var(--edge);box-shadow:0 0 12px rgba(255,79,216,.8);animation:bump 1.4s steps(2) infinite}
+.tabs button.on,.chip.on{background:linear-gradient(135deg,#3be8ff,#9a8bff);color:#0b0a2a}
+.btn-star{background:linear-gradient(180deg,#ffe27a,#ffc21f)}
+.btn-primary{background:linear-gradient(180deg,#7ff1ff,#2fd3ef)}
+.btn-brand{background:linear-gradient(180deg,#a68bff,#7a55f0)}
+.s-card{background:linear-gradient(180deg,var(--panel),#2a2a7c)}
+.mission{border-color:#c08bff;background:linear-gradient(100deg,rgba(255,79,216,.22),rgba(59,232,255,.08) 60%,transparent),var(--panel)}
+.m-kicker{color:#ff8fe6}
+.login-hero h1{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 rgba(30,20,80,.8))}
+#starfield .mg{position:absolute;width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px var(--c));animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--w)}
+.wd-preview{background:linear-gradient(180deg,#5a36b8,#2f3fa8 60%,#1f6fa8)}
+.modal{border-color:#9a8bff;box-shadow:10px 10px 0 rgba(0,0,0,.55),0 0 70px rgba(255,79,216,.25)}
 </style>
 </head>
 <body>
@@ -686,159 +724,169 @@ const CATALOG = [
   { id: 'h_scheitel', slot: 'hair', name: 'Seitenscheitel', price: 0 },
   { id: 'h_lang', slot: 'hair', name: 'Lang', price: 0 },
   { id: 'h_buzz', slot: 'hair', name: 'Buzzcut', price: 1 },
-  { id: 'h_topf', slot: 'hair', name: 'Topfschnitt', price: 2 },
-  { id: 'h_pferd', slot: 'hair', name: 'Pferdeschwanz', price: 2 },
-  { id: 'h_locken', slot: 'hair', name: 'Locken', price: 2 },
-  { id: 'h_dutt', slot: 'hair', name: 'Dutt', price: 2 },
-  { id: 'h_glatze', slot: 'hair', name: 'Glatze mit Glanz', price: 3 },
-  { id: 'h_tolle', slot: 'hair', name: 'Tolle', price: 3 },
-  { id: 'h_zoepfe', slot: 'hair', name: 'Zöpfe', price: 3 },
-  { id: 'h_vokuhila', slot: 'hair', name: 'Vokuhila', price: 3 },
-  { id: 'h_buns', slot: 'hair', name: 'Space Buns', price: 3 },
-  { id: 'h_afro', slot: 'hair', name: 'Afro', price: 3 },
-  { id: 'h_dreads', slot: 'hair', name: 'Dreads', price: 4 },
-  { id: 'h_wuschel', slot: 'hair', name: 'Explosion', price: 4 },
-  { id: 'h_iro', slot: 'hair', name: 'Irokese', price: 5 },
-  { id: 'h_spikes', slot: 'hair', name: 'Anime-Spikes', price: 6 },
+  { id: 'h_topf', slot: 'hair', name: 'Topfschnitt', price: 1 },
+  { id: 'h_pferd', slot: 'hair', name: 'Pferdeschwanz', price: 1 },
+  { id: 'h_locken', slot: 'hair', name: 'Locken', price: 1 },
+  { id: 'h_dutt', slot: 'hair', name: 'Dutt', price: 1 },
+  { id: 'h_glatze', slot: 'hair', name: 'Glatze mit Glanz', price: 2 },
+  { id: 'h_tolle', slot: 'hair', name: 'Tolle', price: 2 },
+  { id: 'h_zoepfe', slot: 'hair', name: 'Zöpfe', price: 2 },
+  { id: 'h_vokuhila', slot: 'hair', name: 'Vokuhila', price: 2 },
+  { id: 'h_buns', slot: 'hair', name: 'Space Buns', price: 2 },
+  { id: 'h_afro', slot: 'hair', name: 'Afro', price: 2 },
+  { id: 'h_dreads', slot: 'hair', name: 'Dreads', price: 2 },
+  { id: 'h_wuschel', slot: 'hair', name: 'Explosion', price: 3 },
+  { id: 'h_iro', slot: 'hair', name: 'Irokese', price: 3 },
+  { id: 'h_spikes', slot: 'hair', name: 'Anime-Spikes', price: 3 },
 
   { id: 'hc_schwarz', slot: 'hairColor', name: 'Schwarz', price: 0, color: '#2a2320' },
   { id: 'hc_braun', slot: 'hairColor', name: 'Braun', price: 0, color: '#5b3a24' },
   { id: 'hc_blond', slot: 'hairColor', name: 'Blond', price: 0, color: '#d6ad62' },
   { id: 'hc_kupfer', slot: 'hairColor', name: 'Kupfer', price: 1, color: '#b5532b' },
   { id: 'hc_platin', slot: 'hairColor', name: 'Platin', price: 1, color: '#ece2cc' },
-  { id: 'hc_tuerkis', slot: 'hairColor', name: 'Türkis', price: 2, color: '#22c3c3' },
-  { id: 'hc_blau', slot: 'hairColor', name: 'Eisblau', price: 2, color: '#3b74d8' },
-  { id: 'hc_pink', slot: 'hairColor', name: 'Pink', price: 2, color: '#e35d9c' },
-  { id: 'hc_gruen', slot: 'hairColor', name: 'Neongrün', price: 3, color: '#33b864' },
-  { id: 'hc_lila', slot: 'hairColor', name: 'Galaxy-Lila', price: 3, color: '#7b4fd1' },
-  { id: 'hc_gold', slot: 'hairColor', name: 'Goldrausch', price: 4, color: '#e8b923', grad: ['#fff0a0', '#e8b923', '#b8860b'] },
-  { id: 'hc_feuer', slot: 'hairColor', name: 'Feuer', price: 5, color: '#e0402a', grad: ['#ffe14d', '#ff7a1a', '#e0263a'] },
-  { id: 'hc_regenbogen', slot: 'hairColor', name: 'Regenbogen', price: 8, color: '#8b6bff', grad: ['#ff4d5e', '#ff9d3d', '#ffd23f', '#3dff8b', '#3be8ff', '#8b6bff'] },
+  { id: 'hc_tuerkis', slot: 'hairColor', name: 'Türkis', price: 1, color: '#22c3c3' },
+  { id: 'hc_blau', slot: 'hairColor', name: 'Eisblau', price: 1, color: '#3b74d8' },
+  { id: 'hc_pink', slot: 'hairColor', name: 'Pink', price: 1, color: '#e35d9c' },
+  { id: 'hc_gruen', slot: 'hairColor', name: 'Neongrün', price: 2, color: '#33b864' },
+  { id: 'hc_lila', slot: 'hairColor', name: 'Galaxy-Lila', price: 2, color: '#7b4fd1' },
+  { id: 'hc_gold', slot: 'hairColor', name: 'Goldrausch', price: 3, color: '#e8b923', grad: ['#fff0a0', '#e8b923', '#b8860b'] },
+  { id: 'hc_feuer', slot: 'hairColor', name: 'Feuer', price: 3, color: '#e0402a', grad: ['#ffe14d', '#ff7a1a', '#e0263a'] },
+  { id: 'hc_regenbogen', slot: 'hairColor', name: 'Regenbogen', price: 5, color: '#8b6bff', grad: ['#ff4d5e', '#ff9d3d', '#ffd23f', '#3dff8b', '#3be8ff', '#8b6bff'] },
 
   { id: 't_basic', slot: 'top', name: 'Standard-Shirt', price: 0, color: '#9aa3b5' },
-  { id: 't_hoodie', slot: 'top', name: 'Hoodie', price: 2, color: '#ef6b4a' },
-  { id: 't_streifen', slot: 'top', name: 'Ringelpulli', price: 2, color: '#1f3a68' },
-  { id: 't_pizza', slot: 'top', name: 'Pizza-Shirt', price: 3, color: '#f4f4f4' },
-  { id: 't_neon', slot: 'top', name: 'Warnweste', price: 3, color: '#d9ff3d' },
-  { id: 't_hemd', slot: 'top', name: 'Hemd', price: 3, color: '#cfe0f5' },
-  { id: 't_hawaii', slot: 'top', name: 'Hawaiihemd', price: 3, color: '#1fb5a8' },
-  { id: 't_trikot', slot: 'top', name: 'Trikot', price: 3, color: '#d7263d' },
-  { id: 't_jeans', slot: 'top', name: 'Jeansjacke', price: 4, color: '#3f6fb0' },
-  { id: 't_bomber', slot: 'top', name: 'Bomberjacke', price: 5, color: '#4f6b3a' },
-  { id: 't_dino', slot: 'top', name: 'Dino-Hoodie', price: 6, color: '#5cc85a' },
-  { id: 't_smoking', slot: 'top', name: 'Smoking', price: 6, color: '#1b1b22' },
-  { id: 't_leder', slot: 'top', name: 'Lederjacke', price: 6, color: '#24252c' },
-  { id: 't_astro', slot: 'top', name: 'Raumanzug', price: 8, color: '#eef1f7' },
-  { id: 't_galaxy', slot: 'top', name: 'Galaxy-Hoodie', price: 9, color: '#4b2a9e' },
-  { id: 't_gold', slot: 'top', name: 'Goldjacke', price: 10, color: '#e8b923' },
-  { id: 't_mumie', slot: 'top', name: 'Mumie', price: 5, color: '#e6dcc3' },
-  { id: 't_pirat', slot: 'top', name: 'Piratenkostüm', price: 5, color: '#f2efe6' },
-  { id: 't_ninja', slot: 'top', name: 'Ninja', price: 6, color: '#1d1f2a' },
-  { id: 't_alien', slot: 'top', name: 'Alien-Overall', price: 6, color: '#5be06a' },
-  { id: 't_vampir', slot: 'top', name: 'Vampir-Umhang', price: 6, color: '#1b1b22' },
-  { id: 't_banane', slot: 'top', name: 'Bananen-Kostüm', price: 7, color: '#ffe14d' },
-  { id: 't_hai', slot: 'top', name: 'Hai-Kostüm', price: 7, color: '#6f8fb3' },
-  { id: 't_ritter', slot: 'top', name: 'Ritterrüstung', price: 7, color: '#aab4c4' },
-  { id: 't_roboter', slot: 'top', name: 'Roboter', price: 8, color: '#9aa4b5' },
+  { id: 't_hoodie', slot: 'top', name: 'Hoodie', price: 1, color: '#ef6b4a' },
+  { id: 't_streifen', slot: 'top', name: 'Ringelpulli', price: 1, color: '#1f3a68' },
+  { id: 't_pizza', slot: 'top', name: 'Pizza-Shirt', price: 2, color: '#f4f4f4' },
+  { id: 't_neon', slot: 'top', name: 'Warnweste', price: 2, color: '#d9ff3d' },
+  { id: 't_hemd', slot: 'top', name: 'Hemd', price: 2, color: '#cfe0f5' },
+  { id: 't_hawaii', slot: 'top', name: 'Hawaiihemd', price: 2, color: '#1fb5a8' },
+  { id: 't_trikot', slot: 'top', name: 'Trikot', price: 2, color: '#d7263d' },
+  { id: 't_jeans', slot: 'top', name: 'Jeansjacke', price: 2, color: '#3f6fb0' },
+  { id: 't_bomber', slot: 'top', name: 'Bomberjacke', price: 3, color: '#4f6b3a' },
+  { id: 't_dino', slot: 'top', name: 'Dino-Hoodie', price: 3, color: '#5cc85a' },
+  { id: 't_smoking', slot: 'top', name: 'Smoking', price: 3, color: '#1b1b22' },
+  { id: 't_leder', slot: 'top', name: 'Lederjacke', price: 3, color: '#24252c' },
+  { id: 't_astro', slot: 'top', name: 'Raumanzug', price: 5, color: '#eef1f7' },
+  { id: 't_galaxy', slot: 'top', name: 'Galaxy-Hoodie', price: 5, color: '#4b2a9e' },
+  { id: 't_gold', slot: 'top', name: 'Goldjacke', price: 5, color: '#e8b923' },
+  { id: 't_mumie', slot: 'top', name: 'Mumie', price: 3, color: '#e6dcc3' },
+  { id: 't_pirat', slot: 'top', name: 'Piratenkostüm', price: 3, color: '#f2efe6' },
+  { id: 't_ninja', slot: 'top', name: 'Ninja', price: 3, color: '#1d1f2a' },
+  { id: 't_alien', slot: 'top', name: 'Alien-Overall', price: 3, color: '#5be06a' },
+  { id: 't_vampir', slot: 'top', name: 'Vampir-Umhang', price: 3, color: '#1b1b22' },
+  { id: 't_banane', slot: 'top', name: 'Bananen-Kostüm', price: 3, color: '#ffe14d' },
+  { id: 't_hai', slot: 'top', name: 'Hai-Kostüm', price: 3, color: '#6f8fb3' },
+  { id: 't_ritter', slot: 'top', name: 'Ritterrüstung', price: 3, color: '#aab4c4' },
+  { id: 't_roboter', slot: 'top', name: 'Roboter', price: 3, color: '#9aa4b5' },
   { id: 't_hero', slot: 'top', name: 'Superhelden-Anzug', price: 0, ach: 'help1', color: '#2f6fe0' },
 
-  { id: 'a_beanie', slot: 'hat', name: 'Beanie', price: 2 },
-  { id: 'a_cap', slot: 'hat', name: 'Cap', price: 2 },
-  { id: 'a_koch', slot: 'hat', name: 'Kochmütze', price: 3 },
-  { id: 'a_propeller', slot: 'hat', name: 'Propellermütze', price: 3 },
-  { id: 'a_einhorn', slot: 'hat', name: 'Einhorn-Horn', price: 4 },
-  { id: 'a_kopfhoerer', slot: 'hat', name: 'Kopfhörer', price: 4 },
-  { id: 'a_wikinger', slot: 'hat', name: 'Wikingerhelm', price: 5 },
-  { id: 'a_zauber', slot: 'hat', name: 'Zauberhut', price: 5 },
-  { id: 'a_astro', slot: 'hat', name: 'Raumhelm', price: 9 },
-  { id: 'a_krone', slot: 'hat', name: 'Krone', price: 10 },
-  { id: 'a_antennen', slot: 'hat', name: 'Alien-Antennen', price: 3 },
-  { id: 'a_pirat', slot: 'hat', name: 'Piratenhut', price: 5 },
+  { id: 'a_beanie', slot: 'hat', name: 'Beanie', price: 1 },
+  { id: 'a_cap', slot: 'hat', name: 'Cap', price: 1 },
+  { id: 'a_koch', slot: 'hat', name: 'Kochmütze', price: 2 },
+  { id: 'a_propeller', slot: 'hat', name: 'Propellermütze', price: 2 },
+  { id: 'a_einhorn', slot: 'hat', name: 'Einhorn-Horn', price: 2 },
+  { id: 'a_kopfhoerer', slot: 'hat', name: 'Kopfhörer', price: 3 },
+  { id: 'a_wikinger', slot: 'hat', name: 'Wikingerhelm', price: 3 },
+  { id: 'a_zauber', slot: 'hat', name: 'Zauberhut', price: 3 },
+  { id: 'a_astro', slot: 'hat', name: 'Raumhelm', price: 5 },
+  { id: 'a_krone', slot: 'hat', name: 'Krone', price: 5 },
+  { id: 'a_antennen', slot: 'hat', name: 'Alien-Antennen', price: 2 },
+  { id: 'a_pirat', slot: 'hat', name: 'Piratenhut', price: 3 },
   { id: 'a_halo', slot: 'hat', name: 'Heiligenschein', price: 0, ach: 'green30' },
   { id: 'a_party', slot: 'hat', name: 'Partyhut', price: 0, ach: 'bday' },
 
   { id: 'g_brille', slot: 'glasses', name: 'Brille', price: 1 },
-  { id: 'g_3d', slot: 'glasses', name: '3D-Brille', price: 2 },
-  { id: 'g_monokel', slot: 'glasses', name: 'Monokel', price: 3 },
-  { id: 'g_herz', slot: 'glasses', name: 'Herzbrille', price: 3 },
-  { id: 'g_sonne', slot: 'glasses', name: 'Sonnenbrille', price: 3 },
-  { id: 'g_pixel', slot: 'glasses', name: 'Pixelbrille', price: 4 },
-  { id: 'g_visor', slot: 'glasses', name: 'Cyber-Visor', price: 6 },
+  { id: 'g_3d', slot: 'glasses', name: '3D-Brille', price: 1 },
+  { id: 'g_monokel', slot: 'glasses', name: 'Monokel', price: 2 },
+  { id: 'g_herz', slot: 'glasses', name: 'Herzbrille', price: 2 },
+  { id: 'g_sonne', slot: 'glasses', name: 'Sonnenbrille', price: 2 },
+  { id: 'g_pixel', slot: 'glasses', name: 'Pixelbrille', price: 3 },
+  { id: 'g_visor', slot: 'glasses', name: 'Cyber-Visor', price: 3 },
 
   { id: 'n_fliege', slot: 'neck', name: 'Fliege', price: 1 },
-  { id: 'n_schal', slot: 'neck', name: 'Schal', price: 2 },
-  { id: 'n_blumen', slot: 'neck', name: 'Blumenkette', price: 3 },
-  { id: 'n_kette', slot: 'neck', name: 'Goldkette', price: 5 },
+  { id: 'n_schal', slot: 'neck', name: 'Schal', price: 1 },
+  { id: 'n_blumen', slot: 'neck', name: 'Blumenkette', price: 2 },
+  { id: 'n_kette', slot: 'neck', name: 'Goldkette', price: 3 },
   { id: 'n_medaille', slot: 'neck', name: 'Medaille', price: 0, ach: 'mission1' },
 
   { id: 'x_sommersprossen', slot: 'extra', name: 'Sommersprossen', price: 1 },
   { id: 'x_pflaster', slot: 'extra', name: 'Pflaster', price: 1 },
   { id: 'x_bart', slot: 'extra', name: 'Schnurrbart', price: 1 },
-  { id: 'x_glitzer', slot: 'extra', name: 'Glitzer', price: 2 },
-  { id: 'x_gamer', slot: 'extra', name: 'Gamer-Streifen', price: 3 },
-  { id: 'x_bubble', slot: 'extra', name: 'Kaugummiblase', price: 3 },
-  { id: 'x_zaehne', slot: 'extra', name: 'Vampirzähne', price: 3 },
-  { id: 'x_auge3', slot: 'extra', name: 'Drittes Auge', price: 4 },
-  { id: 'x_alienaugen', slot: 'extra', name: 'Alien-Augen', price: 4 },
+  { id: 'x_glitzer', slot: 'extra', name: 'Glitzer', price: 1 },
+  { id: 'x_gamer', slot: 'extra', name: 'Gamer-Streifen', price: 2 },
+  { id: 'x_bubble', slot: 'extra', name: 'Kaugummiblase', price: 2 },
+  { id: 'x_zaehne', slot: 'extra', name: 'Vampirzähne', price: 2 },
+  { id: 'x_auge3', slot: 'extra', name: 'Drittes Auge', price: 2 },
+  { id: 'x_alienaugen', slot: 'extra', name: 'Alien-Augen', price: 3 },
 
-  { id: 'p_ente', slot: 'pet', name: 'Gummiente', price: 3 },
-  { id: 'p_ufo', slot: 'pet', name: 'Mini-Ufo', price: 4 },
-  { id: 'p_katze', slot: 'pet', name: 'Katze', price: 5 },
-  { id: 'p_alien', slot: 'pet', name: 'Alien-Kumpel', price: 6 },
+  { id: 'p_ente', slot: 'pet', name: 'Gummiente', price: 2 },
+  { id: 'p_ufo', slot: 'pet', name: 'Mini-Ufo', price: 3 },
+  { id: 'p_katze', slot: 'pet', name: 'Katze', price: 3 },
+  { id: 'p_alien', slot: 'pet', name: 'Alien-Kumpel', price: 3 },
 
   { id: 'bg_standard', slot: 'bg', name: 'Orbit', price: 0 },
   { id: 'bg_wald', slot: 'bg', name: 'Wald', price: 1 },
   { id: 'bg_sonne', slot: 'bg', name: 'Sunset', price: 1 },
-  { id: 'bg_mars', slot: 'bg', name: 'Mars', price: 2 },
-  { id: 'bg_unterwasser', slot: 'bg', name: 'Unterwasser', price: 3 },
-  { id: 'bg_regenbogen', slot: 'bg', name: 'Regenbogen', price: 3 },
-  { id: 'bg_nacht', slot: 'bg', name: 'Sternennacht', price: 4 },
-  { id: 'bg_synthwave', slot: 'bg', name: 'Synthwave', price: 4 },
-  { id: 'bg_matrix', slot: 'bg', name: 'Matrix', price: 5 },
-  { id: 'bg_gold', slot: 'bg', name: 'Goldrausch', price: 7 },
+  { id: 'bg_mars', slot: 'bg', name: 'Mars', price: 1 },
+  { id: 'bg_unterwasser', slot: 'bg', name: 'Unterwasser', price: 2 },
+  { id: 'bg_regenbogen', slot: 'bg', name: 'Regenbogen', price: 2 },
+  { id: 'bg_nacht', slot: 'bg', name: 'Sternennacht', price: 2 },
+  { id: 'bg_synthwave', slot: 'bg', name: 'Synthwave', price: 3 },
+  { id: 'bg_matrix', slot: 'bg', name: 'Matrix', price: 3 },
+  { id: 'bg_gold', slot: 'bg', name: 'Goldrausch', price: 3 },
   { id: 'bg_phoenix', slot: 'bg', name: 'Phönix', price: 0, ach: 'comeback' },
   { id: 'bg_blackhole', slot: 'bg', name: 'Schwarzes Loch', price: 0, ach: 'star100' },
 
-  { id: 'sk_alien', slot: 'skin', name: 'Alien-Grün', price: 5, color: '#8fdc7a' },
-  { id: 'sk_blau', slot: 'skin', name: 'Pandora-Blau', price: 5, color: '#6fb2ec' },
-  { id: 'sk_lila', slot: 'skin', name: 'Galaxie-Lila', price: 5, color: '#b996f0' },
-  { id: 'sk_chrom', slot: 'skin', name: 'Roboter-Chrom', price: 7, color: '#c9d1de' },
-  { id: 'sk_gold', slot: 'skin', name: 'Goldstatue', price: 10, color: '#e8c04a' },
+  { id: 'sk_alien', slot: 'skin', name: 'Alien-Grün', price: 3, color: '#8fdc7a' },
+  { id: 'sk_blau', slot: 'skin', name: 'Pandora-Blau', price: 3, color: '#6fb2ec' },
+  { id: 'sk_lila', slot: 'skin', name: 'Galaxie-Lila', price: 3, color: '#b996f0' },
+  { id: 'sk_chrom', slot: 'skin', name: 'Roboter-Chrom', price: 3, color: '#c9d1de' },
+  { id: 'sk_gold', slot: 'skin', name: 'Goldstatue', price: 5, color: '#e8c04a' },
 
-  /* Winterupdate 2026: Themen-Sets, jedes Teil auch einzeln */
-  { id: 'a_strohhut', slot: 'hat', name: 'Strohhut', price: 10, neu: true },
-  { id: 't_kapitaen', slot: 'top', name: 'Kapitänsweste', price: 12, neu: true, color: '#d62828' },
-  { id: 'bg_hohesee', slot: 'bg', name: 'Hohe See', price: 10, neu: true },
-  { id: 'a_bandana', slot: 'hat', name: 'Kopftuch', price: 10, neu: true },
-  { id: 't_schwert', slot: 'top', name: 'Drei-Schwerter-Look', price: 12, neu: true, color: '#f2f0e8' },
-  { id: 'bg_schatzinsel', slot: 'bg', name: 'Schatzinsel', price: 10, neu: true },
-  { id: 'a_helm_papaya', slot: 'hat', name: 'Papaya-Helm', price: 10, neu: true },
-  { id: 't_race_papaya', slot: 'top', name: 'Papaya-Rennanzug', price: 12, neu: true, color: '#ff8000' },
-  { id: 'bg_rennstrecke', slot: 'bg', name: 'Rennstrecke', price: 10, neu: true },
-  { id: 'a_helm_blau', slot: 'hat', name: 'Nachtblau-Helm', price: 10, neu: true },
-  { id: 't_race_blau', slot: 'top', name: 'Nachtblau-Rennanzug', price: 12, neu: true, color: '#1e2b5c' },
-  { id: 'bg_nachtrennen', slot: 'bg', name: 'Nachtrennen', price: 10, neu: true },
-  { id: 'g_heldmaske', slot: 'glasses', name: 'Heldenmaske', price: 10, neu: true },
-  { id: 't_eisen', slot: 'top', name: 'Eisen-Rüstung', price: 12, neu: true, color: '#c1121f' },
-  { id: 'bg_skyline', slot: 'bg', name: 'Heldenstadt', price: 10, neu: true },
-  { id: 'a_fluegelhelm', slot: 'hat', name: 'Flügelhelm', price: 10, neu: true },
-  { id: 't_donner', slot: 'top', name: 'Donner-Rüstung', price: 12, neu: true, color: '#2b2d38' },
-  { id: 'p_hammer', slot: 'pet', name: 'Donnerhammer', price: 10, neu: true },
-  { id: 'bg_gewitter', slot: 'bg', name: 'Gewitter', price: 10, neu: true },
-  { id: 'a_magier', slot: 'hat', name: 'Magierhut', price: 10, neu: true },
-  { id: 't_magier', slot: 'top', name: 'Zauberrobe mit Stab', price: 12, neu: true, color: '#24358a' },
-  { id: 'p_eule', slot: 'pet', name: 'Eule', price: 10, neu: true },
-  { id: 'bg_zauberturm', slot: 'bg', name: 'Zauberturm', price: 10, neu: true }
+  /* Neue Skins (Dezember 2026): Themen-Sets, jedes Teil auch einzeln */
+  { id: 'a_strohhut', slot: 'hat', name: 'Strohhut', price: 5, neu: true },
+  { id: 't_kapitaen', slot: 'top', name: 'Kapitänsweste', price: 8, neu: true, color: '#d62828' },
+  { id: 'bg_hohesee', slot: 'bg', name: 'Hohe See', price: 5, neu: true },
+  { id: 'a_bandana', slot: 'hat', name: 'Kopftuch', price: 5, neu: true },
+  { id: 't_schwert', slot: 'top', name: 'Drei-Schwerter-Look', price: 8, neu: true, color: '#f2f0e8' },
+  { id: 'bg_schatzinsel', slot: 'bg', name: 'Schatzinsel', price: 5, neu: true },
+  { id: 'a_helm_papaya', slot: 'hat', name: 'Papaya-Helm', price: 5, neu: true },
+  { id: 't_race_papaya', slot: 'top', name: 'Papaya-Rennanzug', price: 8, neu: true, color: '#ff8000' },
+  { id: 'bg_rennstrecke', slot: 'bg', name: 'Rennstrecke', price: 5, neu: true },
+  { id: 'a_helm_blau', slot: 'hat', name: 'Nachtblau-Helm', price: 5, neu: true },
+  { id: 't_race_blau', slot: 'top', name: 'Nachtblau-Rennanzug', price: 8, neu: true, color: '#1e2b5c' },
+  { id: 'bg_nachtrennen', slot: 'bg', name: 'Nachtrennen', price: 5, neu: true },
+  { id: 'g_heldmaske', slot: 'glasses', name: 'Heldenmaske', price: 5, neu: true },
+  { id: 't_eisen', slot: 'top', name: 'Hightech-Rüstung', price: 8, neu: true, color: '#c1121f' },
+  { id: 'bg_skyline', slot: 'bg', name: 'Heldenstadt', price: 5, neu: true },
+  { id: 'a_fluegelhelm', slot: 'hat', name: 'Flügelhelm', price: 4, neu: true },
+  { id: 't_donner', slot: 'top', name: 'Donner-Rüstung', price: 7, neu: true, color: '#2b2d38' },
+  { id: 'p_hammer', slot: 'pet', name: 'Donnerhammer', price: 3, neu: true },
+  { id: 'bg_gewitter', slot: 'bg', name: 'Gewitter', price: 4, neu: true },
+  { id: 'a_magier', slot: 'hat', name: 'Magierhut', price: 4, neu: true },
+  { id: 't_magier', slot: 'top', name: 'Zauberrobe mit Stab', price: 7, neu: true, color: '#24358a' },
+  { id: 'p_eule', slot: 'pet', name: 'Eule', price: 3, neu: true },
+  { id: 'bg_zauberturm', slot: 'bg', name: 'Zauberturm', price: 4, neu: true },
+  { id: 'a_stirnband', slot: 'hat', name: 'Ninja-Stirnband', price: 4, neu: true },
+  { id: 't_ninja_orange', slot: 'top', name: 'Ninja-Trainingsanzug', price: 7, neu: true, color: '#ff8a1a' },
+  { id: 'x_fuchs', slot: 'extra', name: 'Fuchs-Streifen', price: 2, neu: true },
+  { id: 'bg_ninjadorf', slot: 'bg', name: 'Ninja-Dorf', price: 5, neu: true },
+  { id: 'hc_orange', slot: 'hairColor', name: 'Leuchtorange', price: 2, neu: true, color: '#ff8c2a' },
+  { id: 't_seelenrobe', slot: 'top', name: 'Seelenrobe mit Riesenschwert', price: 8, neu: true, color: '#1b1b22' },
+  { id: 'bg_seelenmond', slot: 'bg', name: 'Seelenmond', price: 5, neu: true }
 ];
-/* Komplette Looks. Ein Set kaufen = alle fehlenden Teile auf einmal, gleicher Preis wie einzeln. */
+/* Komplette Looks. Einzeln kostet alles zusammen mehr, als Set gibt es Rabatt.
+   Bereits gekaufte Teile werden anteilig abgezogen (setCost), der Server rechnet genauso. */
 const SETS = [
-  { id: 'strohhut', name: 'Strohhut-Pirat', desc: 'Strohhut auf, Segel hoch. Ein Kapitän, der nie aufgibt.', items: { hat: 'a_strohhut', top: 't_kapitaen', bg: 'bg_hohesee' } },
-  { id: 'schwert', name: 'Schwertkämpfer', desc: 'Grünes Kopftuch, drei Schwerter und null Orientierungssinn.', items: { hat: 'a_bandana', top: 't_schwert', bg: 'bg_schatzinsel' } },
-  { id: 'papaya', name: 'Papaya-Racer', desc: 'Startlichter aus, Vollgas in Papaya-Orange.', items: { hat: 'a_helm_papaya', top: 't_race_papaya', bg: 'bg_rennstrecke' } },
-  { id: 'nachtblau', name: 'Nachtblau-Racer', desc: 'Nachtrennen unter Flutlicht. Pole Position gesichert.', items: { hat: 'a_helm_blau', top: 't_race_blau', bg: 'bg_nachtrennen' } },
-  { id: 'eisen', name: 'Eisen-Held', desc: 'Rüstung mit Leuchtkern. Erfinder und Held in einem.', items: { glasses: 'g_heldmaske', top: 't_eisen', bg: 'bg_skyline' } },
-  { id: 'donner', name: 'Donner-Held', desc: 'Flügelhelm, Umhang und ein Hammer, der Blitze ruft.', items: { hat: 'a_fluegelhelm', top: 't_donner', pet: 'p_hammer', bg: 'bg_gewitter' } },
-  { id: 'magier', name: 'Großer Zauberer', desc: 'Hut, Zauberstab und eine Eule, die alles weiß.', items: { hat: 'a_magier', top: 't_magier', pet: 'p_eule', bg: 'bg_zauberturm' } }
+  { id: 'strohhut', name: 'Strohhut-Pirat', price: 15, desc: 'Strohhut auf, Segel hoch. Ein Kapitän, der nie aufgibt.', items: { hat: 'a_strohhut', top: 't_kapitaen', bg: 'bg_hohesee' } },
+  { id: 'schwert', name: 'Schwertkämpfer', price: 15, desc: 'Grünes Kopftuch, drei Schwerter und null Orientierungssinn.', items: { hat: 'a_bandana', top: 't_schwert', bg: 'bg_schatzinsel' } },
+  { id: 'fuchs', name: 'Fuchs-Ninja', price: 15, desc: 'Stirnband, Stachelhaare und ein Traum: der Beste im ganzen Dorf werden.', items: { hair: 'h_spikes', hairColor: 'hc_blond', hat: 'a_stirnband', top: 't_ninja_orange', extra: 'x_fuchs', bg: 'bg_ninjadorf' } },
+  { id: 'shinigami', name: 'Shinigami', price: 15, desc: 'Schwarze Robe, oranges Haar und ein Schwert, fast so groß wie du.', items: { hair: 'h_spikes', hairColor: 'hc_orange', top: 't_seelenrobe', bg: 'bg_seelenmond' } },
+  { id: 'papaya', name: 'Papaya-Racer', price: 15, desc: 'Startlichter aus, Vollgas in Papaya-Orange.', items: { hat: 'a_helm_papaya', top: 't_race_papaya', bg: 'bg_rennstrecke' } },
+  { id: 'nachtblau', name: 'Nachtblau-Racer', price: 15, desc: 'Nachtrennen unter Flutlicht. Pole Position gesichert.', items: { hat: 'a_helm_blau', top: 't_race_blau', bg: 'bg_nachtrennen' } },
+  { id: 'superheld', name: 'Superheld', price: 15, desc: 'Rüstung mit Leuchtkern. Erfinder und Held in einem.', items: { glasses: 'g_heldmaske', top: 't_eisen', bg: 'bg_skyline' } },
+  { id: 'donner', name: 'Donnergott', price: 15, desc: 'Flügelhelm, Umhang und ein Hammer, der Blitze ruft.', items: { hat: 'a_fluegelhelm', top: 't_donner', pet: 'p_hammer', bg: 'bg_gewitter' } },
+  { id: 'magier', name: 'Großer Zauberer', price: 15, desc: 'Hut, Zauberstab und eine Eule, die alles weiß.', items: { hat: 'a_magier', top: 't_magier', pet: 'p_eule', bg: 'bg_zauberturm' } }
 ];
 const MOOD = {
   gut: { label: 'Gut', dot: 'gruen', reply: 'Danke! Schön, dass es dir gut geht.' },
@@ -861,7 +909,7 @@ const SLOTS = [
 ];
 const SLOT_DEFAULT = { hair: 'h_kurz', hairColor: 'hc_braun', top: 't_basic', hat: null, glasses: null, neck: null, extra: null, pet: null, bg: 'bg_standard' };
 
-const rarity = p => p === 0 ? null : p <= 2 ? ['normal', 'Normal'] : p <= 5 ? ['selten', 'Selten'] : p <= 9 ? ['episch', 'Episch'] : ['legendaer', 'Legendär'];
+const rarity = p => p === 0 ? null : p <= 1 ? ['normal', 'Normal'] : p <= 3 ? ['selten', 'Selten'] : p <= 5 ? ['episch', 'Episch'] : ['legendaer', 'Legendär'];
 const owns = (st, id) => {
   if (!id) return true;
   const it = ITEM[id];
@@ -1268,6 +1316,18 @@ function bgLayer(id, k) {
       return `<defs>${lg(k + 'g', ['#1d2033', '#3d4466', '#5d6699'])}</defs><rect width="120" height="120" fill="url(#${k}g)"/>${rain}<rect x="0" y="0" width="120" height="120" fill="#a8c4ff" opacity=".06"/>`
         + `<g fill="#151829">${[[14, 14, 18, 9], [36, 8, 16, 8], [88, 12, 20, 10], [108, 6, 14, 8], [62, 4, 14, 6]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`).join('')}</g>${bolt(16, 18, 1.2)}${bolt(104, 16, 1)}${bolt(96, 60, .6)}`;
     }
+    case 'bg_ninjadorf': {
+      let roofs = '';
+      [[4, 84, 22], [30, 90, 18], [84, 86, 20], [104, 92, 16]].forEach(([x, y, w]) => { roofs += `<rect x="${x + 2}" y="${y}" width="${w - 4}" height="${120 - y}" fill="#e9d3a8"/><path d="M${x - 3} ${y + 1} L${x + w / 2} ${y - 9} L${x + w + 3} ${y + 1} Z" fill="#c0392b"/><rect x="${x + w / 2 - 3}" y="${y + 8}" width="6" height="8" fill="#5a3518"/>`; });
+      return `<defs>${lg(k + 'g', ['#ffb36b', '#ffe0a8', '#bfe8ff'])}</defs><rect width="120" height="120" fill="url(#${k}g)"/><circle cx="60" cy="34" r="12" fill="#fff3c4" opacity=".85"/>`
+        + `<path d="M0 70 L18 48 L34 64 L52 40 L70 62 L90 44 L108 60 L120 52 L120 120 L0 120 Z" fill="#8aa66a"/><path d="M0 80 C30 70 60 78 120 70 L120 120 L0 120 Z" fill="#5f8f45"/>`
+        + `<g fill="#3d6b2f">${[[12, 76], [46, 78], [74, 74], [98, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6"/>`).join('')}</g>${roofs}`
+        + `<path d="M90 14 C96 8 106 10 108 18 C104 16 98 17 94 22 C96 18 94 15 90 14 Z" fill="#3fbf55"/><path d="M92 20 Q100 16 107 18" stroke="#2a8f3e" stroke-width=".8" fill="none"/>`;
+    }
+    case 'bg_seelenmond': return `<defs>${lg(k + 'g', ['#05060f', '#141a3a', '#2b1f4a'])}<radialGradient id="${k}m"><stop offset=".6" stop-color="#fff7e0"/><stop offset="1" stop-color="#fff7e0" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" fill="url(#${k}g)"/>`
+      + `<circle cx="60" cy="46" r="40" fill="url(#${k}m)" opacity=".35"/><circle cx="60" cy="46" r="30" fill="#fff3cf"/><circle cx="50" cy="38" r="5" fill="#efe0b2"/><circle cx="70" cy="54" r="3.5" fill="#efe0b2"/>`
+      + `<path d="M0 92 L12 92 L12 84 L26 84 L26 90 L40 90 L40 78 L52 78 L52 92 L68 92 L68 80 L82 80 L82 88 L96 88 L96 74 L108 74 L108 90 L120 90 L120 120 L0 120 Z" fill="#0b0d1c"/>`
+      + `${[[14, 20], [104, 14], [22, 64], [100, 60]].map(([x, y]) => `<path d="M${x} ${y} l3 -2 l-1 4 Z" fill="#ff9d3d" opacity=".8"/>`).join('')}`;
     case 'bg_zauberturm': return `<defs>${lg(k + 'g', ['#120a33', '#3a2280', '#6b3fb8'])}</defs><rect width="120" height="120" fill="url(#${k}g)"/><path d="M20 12 a10 10 0 1 0 12 13 a8 8 0 1 1 -12 -13z" fill="#fff1b8"/>`
       + `${[[48, 10, 2.2], [70, 20, 1.6], [100, 8, 2], [8, 44, 1.4], [112, 52, 1.6], [40, 30, 1.2]].map(([x, y, r]) => spark(x, y, r * 1.6, '#fff')).join('')}`
       + `<path d="M0 92 L18 76 L34 88 L52 72 L66 86 L88 70 L106 84 L120 76 L120 120 L0 120 Z" fill="#24145a"/>`
@@ -1328,6 +1388,7 @@ function topBack(id) {
   if (id === 't_vampir') return `<path d="M36 93 L25 58 L49 84 Z M84 93 L95 58 L71 84 Z" fill="#8b1020" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>`;
   if (id === 't_hero') return `<path d="M27 97 C19 107 12 116 8 122 L112 122 C108 116 101 107 93 97 Z" fill="#e03131"/><path d="M27 97 C19 107 12 116 8 122 L19 122 C23 112 28 104 33 97 Z" fill="#b51d1d"/>`;
   if (id === 't_donner') return `<path d="M30 94 C18 106 8 116 4 122 L116 122 C112 116 102 106 90 94 Z" fill="#b3122a"/><path d="M30 94 C18 106 8 116 4 122 L16 122 C21 112 27 103 35 95 Z" fill="#8a0d20"/>`;
+  if (id === 't_seelenrobe') return `<g transform="rotate(28 60 90)"><rect x="56" y="40" width="16" height="78" rx="2" fill="#d9dee6" stroke="#5a6475" stroke-width="1.2"/><path d="M58 42 V116" stroke="#fff" stroke-width="1.4" opacity=".7"/><rect x="58" y="30" width="5" height="12" fill="#1b1b22"/><path d="M60.5 30 C52 24 50 16 54 10" stroke="#e8ecf2" stroke-width="1.6" fill="none"/></g>`;
   if (id === 't_magier') return `<path d="M30 95 C20 106 12 116 9 122 L111 122 C108 116 100 106 90 95 Z" fill="#151f55"/>`;
   return '';
 }
@@ -1467,6 +1528,14 @@ function topLayer(id, k) {
       post = `<path d="M47 87 Q60 97 73 87" stroke="#14141a" stroke-width="3" fill="none"/>${disc(51, 99)}${disc(69, 99)}${disc(51, 110)}${disc(69, 110)}<path d="M60 92 V122" stroke="#14141a" stroke-width="1.2"/><circle cx="36" cy="93" r="3.4" fill="url(#${k}o)"/><circle cx="84" cy="93" r="3.4" fill="url(#${k}o)"/><g clip-path="url(#${k}b)"><rect x="0" y="117" width="120" height="5" fill="#6b4226"/></g>`;
       break;
     }
+    case 't_ninja_orange':
+      pre = `<path d="M50 87 L56 104 L64 104 L70 87 Z" fill="__SKIN__"/>`;
+      post = `<g clip-path="url(#${k}b)"><path d="M0 86 L44 86 L40 110 L0 112 Z M120 86 L76 86 L80 110 L120 112 Z" fill="#1d1f2a"/></g><path d="M44 86 Q60 108 76 86" stroke="#1d1f2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 104 V122" stroke="#c96a00" stroke-width="1.4"/><rect x="57" y="102" width="6" height="4" rx="1" fill="#c9d1de"/><circle cx="78" cy="104" r="3.6" fill="none" stroke="#d62828" stroke-width="1.4"/><path d="M78 104 m-1.6 0 a1.6 1.6 0 1 1 1.6 1.6" stroke="#d62828" stroke-width="1" fill="none"/>`;
+      break;
+    case 't_seelenrobe':
+      pre = `<path d="M50 87 L60 112 L70 87 Z" fill="#f2f0e8"/>`;
+      post = `<path d="M50 87 L60 112 L70 87" stroke="#0b0b10" stroke-width="3" fill="none"/><path d="M38 90 L84 120" stroke="#f2f0e8" stroke-width="3.5"/><g clip-path="url(#${k}b)"><rect x="0" y="112" width="120" height="5" fill="#f2f0e8" opacity=".9"/></g><path d="M30 100 L34 122 M90 100 L86 122" stroke="#2e2e3a" stroke-width="1.2"/>`;
+      break;
     case 't_magier': {
       defs = `<defs>${lg(k + 't', ['#3d2a9e', '#24358a', '#151f55'], 1, 1)}</defs>`;
       fill = `url(#${k}t)`;
@@ -1523,6 +1592,7 @@ function extraLayer(id, hcD) {
     case 'x_zaehne': return `<path d="M55.6 62.6 L57.4 62.9 L56.4 66.2 Z M64.4 62.6 L62.6 62.9 L63.6 66.2 Z" fill="#fff" stroke="#ddd" stroke-width=".3"/>`;
     case 'x_auge3': return `<ellipse cx="60" cy="40.5" rx="3.8" ry="2.6" fill="#fff" stroke="#2a2430" stroke-width=".8"/><circle cx="60" cy="40.5" r="1.5" fill="#7b4fd1"/><circle cx="60" cy="40.5" r=".6" fill="#111"/>`;
     case 'x_alienaugen': return `<ellipse cx="50.5" cy="52" rx="6" ry="4.2" transform="rotate(22 50.5 52)" fill="#111"/><ellipse cx="69.5" cy="52" rx="6" ry="4.2" transform="rotate(-22 69.5 52)" fill="#111"/><circle cx="48.6" cy="50.6" r="1.2" fill="#fff"/><circle cx="67.6" cy="50.6" r="1.2" fill="#fff"/>`;
+    case 'x_fuchs': return `<path d="M41 56 L50 57.4 M41 60 L50 60 M42 64 L50 62.6 M79 56 L70 57.4 M79 60 L70 60 M78 64 L70 62.6" stroke="#3a2a24" stroke-width="1.4" stroke-linecap="round"/>`;
     case 'x_bubble': return `<circle cx="60" cy="66" r="7.5" fill="#ff8fc8" opacity=".93"/><circle cx="57.4" cy="63.4" r="2" fill="#fff" opacity=".75"/>`;
     default: return '';
   }
@@ -1578,6 +1648,7 @@ function hatLayer(id, k) {
       const wing = `<path d="M39 35 C29 31 23 23 22 12 C28 18 32 20 36 22 C32 16 31 11 32 5 C38 13 41 22 43 30 Z" fill="#f1f4f8" stroke="#aab4c4" stroke-width="1"/><path d="M36 22 C38 26 40 29 42 31 M28 17 C32 24 36 28 40 32" stroke="#c9d1de" stroke-width=".8" fill="none"/>`;
       return `<defs>${lg(k + 'fh', ['#f1f4f8', '#aab4c4', '#6b7588'])}</defs>${wing}<g transform="translate(120 0) scale(-1 1)">${wing}</g><path d="M37 43 C36 18 84 18 83 43 Z" fill="url(#${k}fh)"/><rect x="35" y="38" width="50" height="6" rx="2" fill="#7d889b"/><path d="M60 20 V38" stroke="#7d889b" stroke-width="3"/><circle cx="60" cy="41" r="2.2" fill="#3be8ff"/>`;
     }
+    case 'a_stirnband': return `<path d="M37 42 C47 37 73 37 83 42 L83 49 C73 44 47 44 37 49 Z" fill="#1f3a8a"/><path d="M83 44 L96 52 L92 56 Z M83 46 L90 60 L85 60 Z" fill="#1f3a8a"/><rect x="49" y="38.6" width="22" height="8.4" rx="1.5" fill="url(#${k}sb)" stroke="#5a6475" stroke-width=".8"/><defs>${lg(k + 'sb', ['#f1f4f8', '#aab4c4', '#6b7588'], 1, 1)}</defs><path d="M56 42.6 C56 39.8 60 39.8 60 42.6 C60 45 63.5 45 64 42 C64.4 39.6 62 38.8 60.6 40" stroke="#3a4150" stroke-width="1" fill="none"/><circle cx="51.5" cy="42.8" r=".8" fill="#5a6475"/><circle cx="68.5" cy="42.8" r=".8" fill="#5a6475"/>`;
     case 'a_magier': return `<ellipse cx="60" cy="40" rx="33" ry="6.5" fill="#1b2a6b"/><path d="M38 40 C44 28 50 14 60 6 C66 1 77 1 86 8 C77 8 71 10 69 16 C71 26 76 34 82 40 Z" fill="#24358a"/><path d="M39.5 35.5 C50 38.5 70 38.5 80.5 35.5 L82 40 C70 43 50 43 38 40 Z" fill="#e8b923"/><rect x="56" y="35.5" width="8" height="6" fill="none" stroke="#8a6400" stroke-width="1.2"/><path d="M56 22 a5 5 0 1 0 6 6 a4 4 0 1 1 -6 -6z" fill="#fff1b8"/>${star5(67, 28, 2.6, '#ffd23f')}${star5(50, 31, 1.7, '#fff')}${star5(86, 8, 2.6, '#ffd23f')}`;
     case 'a_koch': return `<rect x="41" y="22" width="38" height="16" rx="3" fill="#fff" stroke="#dde3ea" stroke-width="1"/><circle cx="47" cy="18" r="9" fill="#fff"/><circle cx="60" cy="13" r="10.5" fill="#fff"/><circle cx="73" cy="18" r="9" fill="#fff"/><path d="M48 30 V38 M60 30 V38 M72 30 V38" stroke="#e6eaf0" stroke-width="1"/>`;
     default: return '';
@@ -1782,6 +1853,9 @@ function initStarfield() {
     for (let i = 0; i < n; i++) sh.push(`${Math.random() * 2400 | 0}px ${Math.random() * 2000 | 0}px rgba(${c},${(.35 + Math.random() * .65).toFixed(2)})`);
     return `<div class="sf" style="width:${sz}px;height:${sz}px;--s:${sh.join(',')};animation-duration:${dur}s"></div>`;
   }).join('');
+  /* Funkelnde Glitzersterne (Magie-Look) */
+  const cols = ['#fff', '#ffe27a', '#9ff3ff', '#ffb8f0', '#c9b8ff'];
+  for (let i = 0; i < 34; i++) f.innerHTML += `<i class="mg" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;--z:${6 + Math.random() * 10 | 0}px;--c:${cols[i % cols.length]};--d:${(2 + Math.random() * 3).toFixed(1)}s;--w:-${(Math.random() * 5).toFixed(1)}s"></i>`;
   document.body.prepend(f);
 }
 
@@ -3000,7 +3074,7 @@ function renderStudent(id) {
       <div style="position:relative;z-index:1">
         <div class="hello">Hallo,</div>
         <h1>${esc(display)}</h1>${session.preview ? '' : `<button class="link-btn nick-link" id="s-nick">${st.nick ? 'Spitzname ändern' : 'Spitzname festlegen'}</button>`}
-        <button class="btn btn-star" id="s-shop">${STAR} Shop &amp; Garderobe</button>
+        <button class="btn btn-star shop-btn" id="s-shop">${STAR} Shop &amp; Garderobe<span class="new-dot">Neu</span></button>
         ${afford ? `<span class="afford">Du kannst dir ${afford} Item${afford > 1 ? 's' : ''} leisten!</span>` : ''}
         <div class="earned">${st.earned} Sterne gesammelt · ${st.owned.length} Items freigeschaltet</div>
       </div>`;
@@ -3125,8 +3199,8 @@ function renderStudent(id) {
   const s0 = student(id), steps = [];
   if (!s0.bdayAsked) steps.push(next => openBdayDialog(id, next));
   if (!s0.nickAsked) steps.push(next => openNickDialog(id, next));
-  steps.push(next => { if (student(id) && !student(id).setupDone) { Prefs.set(WINTER_KEY + id, true); openWardrobe(id, true); } else next(); });
-  steps.push(() => openWinterNews(id));
+  steps.push(next => { if (student(id) && !student(id).setupDone) { Prefs.set(NEWS_KEY + id, true); openWardrobe(id, true); } else next(); });
+  steps.push(() => openNews(id));
   const run = i => { if (steps[i]) steps[i](() => run(i + 1)); };
   /* In der Lehrer-Vorschau nicht starten, sonst würde die Ersteinrichtung des Schülers verbraucht */
   if (!session.preview) run(0);
@@ -3135,33 +3209,41 @@ function renderStudent(id) {
 /* =========================================================
    Garderobe und Shop
    ========================================================= */
-/* Winterupdate: einmal pro Schüler und Gerät zeigen, was neu ist */
-const WINTER_KEY = 'winter2026.';
-function openWinterNews(id) {
+/* Update-Hinweis: einmal pro Schüler und Gerät zeigen, was neu ist */
+const NEWS_KEY = 'update2027a.';
+function openNews(id) {
   const st = student(id);
-  if (!st || Prefs.get()[WINTER_KEY + id]) return;
-  Prefs.set(WINTER_KEY + id, true);
-  const looks = ['strohhut', 'papaya', 'magier', 'donner'].map(sid => avatarEl(Object.assign({}, st.avatar, setLook(SETS.find(S => S.id === sid))), 72)).join('');
-  const m = openModal(`<div class="modal-pad winter">
-    <div class="m-kicker">Neu in Sternstunde</div>
-    <h2>Das große Winterupdate</h2>
-    <div class="winter-looks">${looks}</div>
-    <ul class="winter-list">
-      <li><b>7 neue Looks:</b> Piraten, Rennfahrer, Superhelden und ein Zauberer mit Hut und Stab. Jedes Teil gibt es auch einzeln.</li>
-      <li><b>Alles billiger:</b> Die bisherigen Items kosten jetzt nur noch 1 bis 10 Sterne.</li>
+  if (!st || Prefs.get()[NEWS_KEY + id]) return;
+  Prefs.set(NEWS_KEY + id, true);
+  const looks = ['strohhut', 'fuchs', 'papaya', 'superheld', 'magier'].map(sid => avatarEl(Object.assign({}, st.avatar, setLook(SETS.find(S => S.id === sid), st.avatar)), 72)).join('');
+  const m = openModal(`<div class="modal-pad news">
+        <div class="m-kicker">Neu in Sternstunde</div>
+    <h2>Neue Skins sind da!</h2>
+    <div class="news-looks">${looks}</div>
+    <ul class="news-list">
+      <li><b>9 neue Looks:</b> Piraten, Ninja, Rennfahrer, Superhelden und ein Zauberer. Hut, Kleidung und Hintergrund gibt es auch einzeln.</li>
+      <li><b>Set-Rabatt:</b> Ein kompletter Look kostet nur 15 Sterne statt einzeln 18 bis 21.</li>
+      <li><b>Alles billiger:</b> Die bisherigen Items kosten jetzt 1 bis 3 Sterne, nur ganz besondere 5.</li>
       <li><b>Neue Mission:</b> Statt der Rakete flitzt jetzt ein Rennwagen Richtung Ziel.</li>
       <li><b>Stimmungscheck:</b> Sag kurz, wie es dir geht. Nur ${esc(Store.state.settings.teacherLabel || 'deine Lehrkraft')} sieht es.</li>
     </ul>
-    <div class="modal-actions"><button class="btn btn-ghost" data-r="0">Später</button><button class="btn btn-star" data-r="1">${STAR} Zum Shop</button></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-r="0">Später</button><button class="btn btn-star" data-r="1">${STAR} Zu den neuen Skins</button></div>
   </div>`);
   $('[data-r="0"]', m.el).addEventListener('click', () => m.close());
   $('[data-r="1"]', m.el).addEventListener('click', () => { m.close(); openWardrobe(id, false); });
 }
 
 let wardrobe = null;
-const setLook = S => Object.assign({ hat: null, glasses: null, pet: null }, S.items);
+/* Ein Set ersetzt Kopf, Brille, Begleiter; Frisur, Haarfarbe und Extras kommen aus dem gespeicherten Avatar, sofern das Set sie nicht vorgibt */
+const setLook = (S, base) => Object.assign({ hat: null, glasses: null, pet: null, hair: base.hair, hairColor: base.hairColor, extra: base.extra }, S.items);
 const setMissing = (st, S) => Object.values(S.items).filter(i => !owns(st, i));
-const setCost = (st, S) => setMissing(st, S).reduce((a, i) => a + ITEM[i].price, 0);
+/* Set-Preis: Rabattpreis minus Wert der schon gekauften Teile, nie teurer als die fehlenden Teile einzeln. Gleiche Formel in student_apply. */
+const setSingle = S => Object.values(S.items).filter(i => ITEM[i].price > 0).reduce((a, i) => a + ITEM[i].price, 0);
+const setCost = (st, S) => {
+  const miss = setMissing(st, S), single = miss.reduce((a, i) => a + ITEM[i].price, 0);
+  const have = Object.values(S.items).filter(i => !miss.includes(i) && st.owned.includes(i)).reduce((a, i) => a + ITEM[i].price, 0);
+  return Math.max(0, Math.min(single, S.price - have));
+};
 function openWardrobe(id, firstTime) {
   const st0 = student(id);
   let draft = clone(st0.avatar);
@@ -3199,7 +3281,8 @@ function openWardrobe(id, firstTime) {
     const unowned = Object.keys(SLOT_DEFAULT).map(k => draft[k]).concat(draft.skin).filter(i => i && !owns(st, i));
     if (tryOn && tryOn.startsWith('set:')) {
       const S = SETS.find(x => 'set:' + x.id === tryOn), miss = setMissing(st, S), cost = setCost(st, S), lack = cost - st.stars;
-      box.innerHTML = `<b>Anprobe: ${esc(S.name)}</b>${esc(S.desc)}<br>${miss.length < Object.keys(S.items).length ? `Dir fehlen noch ${miss.length} Teil${miss.length > 1 ? 'e' : ''}. ` : ''}${lack > 0 ? `Für das ganze Set fehlen dir ${lack} Stern${lack > 1 ? 'e' : ''}. Einzelteile kannst du schon früher holen.` : 'Sieht stark aus!'}<button class="btn btn-star" id="wd-buy" ${lack > 0 ? 'disabled' : ''}>${STAR} Set freischalten für ${cost}</button>`;
+      const single = miss.reduce((a, i) => a + ITEM[i].price, 0);
+      box.innerHTML = `<b>Anprobe: ${esc(S.name)}</b>${esc(S.desc)}<br>${single > cost ? `Einzeln ${single}, als Set nur ${cost} Sterne. ` : ''}${lack > 0 ? `Für das ganze Set fehlen dir ${lack} Stern${lack > 1 ? 'e' : ''}. Einzelteile kannst du schon früher holen.` : 'Sieht stark aus!'}<button class="btn btn-star" id="wd-buy" ${lack > 0 ? 'disabled' : ''}>${STAR} Set freischalten für ${cost}</button>`;
       $('#wd-buy').addEventListener('click', () => buySet(S));
     } else if (tryOn && ITEM[tryOn].ach && !owns(st, tryOn)) {
       const A = ACH.find(x => x.id === ITEM[tryOn].ach);
@@ -3217,16 +3300,16 @@ function openWardrobe(id, firstTime) {
   }
 
   function paintTabs() {
-    $('#wd-tabs').innerHTML = (firstTime ? SLOTS : [{ key: 'sets', label: 'Winter-Sets' }].concat(SLOTS)).map(s => `<button class="chip ${s.key === tab ? 'on' : ''}" data-tab="${s.key}">${s.label}</button>`).join('');
+    $('#wd-tabs').innerHTML = (firstTime ? SLOTS : [{ key: 'sets', label: '✦ Neue Skins' }].concat(SLOTS)).map(s => `<button class="chip ${s.key === tab ? 'on' : ''}" data-tab="${s.key}">${s.label}</button>`).join('');
     $$('[data-tab]', $('#wd-tabs')).forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; paintTabs(); paintItems(); }));
   }
 
-  function itemCard({ key, label, preview: pv, on, locked, price, rar, ach, neu }) {
+  function itemCard({ key, label, preview: pv, on, locked, price, rar, ach, neu, was }) {
     return `<button class="item ${on ? 'on' : ''} ${locked ? 'locked' : ''}" data-pick="${key}">
       ${rar ? `<span class="rar rar-${rar[0]}">${rar[1]}</span>` : ''}${neu ? '<span class="neu-tag">Neu</span>' : ''}
       ${pv}
       <span class="nm">${esc(label)}</span>
-      ${locked ? (ach ? '<span class="pr lock">Erfolg</span>' : `<span class="pr lock">${STAR}${price}</span>`) : on ? '<span class="pr own">angezogen</span>' : price ? '<span class="pr own">deins</span>' : '<span class="pr" style="color:var(--muted)">frei</span>'}
+      ${locked ? (ach ? '<span class="pr lock">Erfolg</span>' : `<span class="pr lock">${was && was > price ? `<s>${was}</s>` : ''}${STAR}${price}</span>`) : on ? '<span class="pr own">angezogen</span>' : price ? '<span class="pr own">deins</span>' : '<span class="pr" style="color:var(--muted)">frei</span>'}
     </button>`;
   }
 
@@ -3235,10 +3318,10 @@ function openWardrobe(id, firstTime) {
     const box = $('#wd-items');
     let html = '';
     if (tab === 'sets') {
-      html += '<div class="label" style="grid-column:1/-1">Komplette Looks. Tippen zum Anprobieren. Jedes Teil gibt es auch einzeln in den anderen Kategorien.</div>';
+      html += '<div class="label" style="grid-column:1/-1;line-height:1.7">Komplette Looks mit Set-Rabatt. Tippen zum Anprobieren. Jedes Teil gibt es auch einzeln in den anderen Kategorien.</div>';
       html += SETS.map(S => {
-        const miss = setMissing(st, S), total = Object.values(S.items).reduce((a, i) => a + ITEM[i].price, 0);
-        return itemCard({ key: 'set:' + S.id, label: S.name, preview: avatarEl(Object.assign({}, draft, setLook(S)), 80), on: Object.entries(S.items).every(([k, v]) => draft[k] === v), locked: miss.length > 0, price: miss.length ? setCost(st, S) : total, rar: rarity(total), neu: true });
+        const miss = setMissing(st, S);
+        return itemCard({ key: 'set:' + S.id, label: S.name, preview: avatarEl(Object.assign({}, draft, setLook(S, st.avatar)), 80), on: Object.entries(S.items).every(([k, v]) => draft[k] === v), locked: miss.length > 0, price: miss.length ? setCost(st, S) : S.price, was: miss.reduce((a, i) => a + ITEM[i].price, 0), rar: ['set', 'Set'], neu: true });
       }).join('');
     } else if (tab === 'base') {
       html += `<div class="label" style="grid-column:1/-1">Hautton</div>`;
@@ -3265,7 +3348,7 @@ function openWardrobe(id, firstTime) {
     const [slot, val] = key.split(':');
     if (slot === 'set') {
       const S = SETS.find(x => x.id === val);
-      Object.assign(draft, setLook(S));
+      Object.assign(draft, setLook(S, student(id).avatar));
       tryOn = setMissing(student(id), S).length ? key : null;
       preview(); paintItems(); paintTry(); return;
     }
