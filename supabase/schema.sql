@@ -334,7 +334,7 @@ end $$;
 -- ---------------------------------------------------------------------
 create or replace function student_apply(p_token uuid, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
-declare s sessions; cur students; o jsonb; n jsonb; added text[]; cost int; cnt int; x jsonb; newv int; res jsonb := '{}'::jsonb;
+declare s sessions; cur students; o jsonb; n jsonb; added text[]; cost int; cnt int; x jsonb; newv int; res jsonb := '{}'::jsonb; md jsonb;
 begin
   s := _session(p_token, 'student');
 
@@ -357,6 +357,7 @@ begin
       if cnt <> array_length(added, 1) then raise exception 'invalid'; end if;
     end if;
     if coalesce((o->>'stars')::int, 0) - coalesce((n->>'stars')::int, 0) <> cost then raise exception 'invalid'; end if;
+    if coalesce((n->>'stars')::int, 0) < 0 then raise exception 'invalid'; end if;
 
     o := o || jsonb_build_object(
       'avatar', coalesce(n->'avatar', o->'avatar'),
@@ -373,6 +374,18 @@ begin
       'achievements', coalesce(o->'achievements', '{}'::jsonb) || coalesce(n->'achievements', '{}'::jsonb),
       'owned', coalesce(n->'owned', '[]'::jsonb),
       'stars', to_jsonb(coalesce((n->>'stars')::int, 0)));
+    -- Stimmungscheck: nur ein neuer Eintrag zählt, Zeit und Verlauf setzt der Server.
+    -- Sichtbar nur für die Person selbst und die Lehrkraft (get_state gibt anderen nur Stubs).
+    if jsonb_typeof(n->'mood') = 'object' and (n->'mood'->>'ts') is distinct from (cur.data->'mood'->>'ts') then
+      if coalesce(n->'mood'->>'level', '') not in ('gut', 'mittel', 'schlecht') or length(coalesce(n->'mood'->>'note', '')) > 200 then
+        raise exception 'invalid';
+      end if;
+      md := jsonb_build_object('level', n->'mood'->>'level', 'note', trim(coalesce(n->'mood'->>'note', '')), 'ts', _now_ms());
+      o := o || jsonb_build_object('mood', md, 'moodHistory', (
+        select coalesce(jsonb_agg(e order by i), '[]'::jsonb)
+        from jsonb_array_elements(jsonb_build_array(md) || coalesce(cur.data->'moodHistory', '[]'::jsonb)) with ordinality t(e, i)
+        where i <= 60));
+    end if;
     -- Ein bereits laufender Hilferuf behält seine Startzeit
     if jsonb_typeof(o->'help') = 'object' and jsonb_typeof(cur.data->'help') = 'object' then
       o := o || jsonb_build_object('help', cur.data->'help');

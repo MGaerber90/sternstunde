@@ -87,7 +87,7 @@ const items = [...cat.matchAll(/id: '([^']+)', slot: '[^']+', name: '[^']+', pri
 if (items.length < 50) throw new Error('Katalog nicht gefunden oder unvollständig');
 writeFileSync(P('supabase/items.sql'), `-- Shop-Preise (automatisch erzeugt aus index.html, nicht von Hand ändern)
 -- Nach jeder Katalog-Änderung: node tools/zugaenge.mjs  und diese Datei erneut in Supabase ausführen.
-delete from item_prices;
+delete from item_prices where true;
 insert into item_prices (id, price, ach) values
 ${items.map(i => `  (${q(i.id)}, ${i.price}, ${i.ach ? q(i.ach) : 'null'})`).join(',\n')};
 `);
